@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kia Trip Log",
+        "description": "Das Fahrtenbuch wird über die bereits eingerichtete Integration Hyundai / Kia Connect gelesen. Es ist keine Anmeldung nötig.\n\nFahrzeuge: {vehicles}"
+      }
+    },
+    "abort": {
+      "kia_not_ready": "Hyundai / Kia Connect (kia_uvo) ist nicht eingerichtet oder noch nicht geladen. Bitte zuerst einrichten und dann erneut versuchen.",
+      "single_instance_allowed": "Bereits eingerichtet."
+    }
+  },
+  "device": {
+    "trip_log": {
+      "name": "{vehicle} Fahrtenbuch"
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": {
+        "name": "Fahrten jetzt abrufen"
+      }
+    },
+    "sensor": {
+      "average_per_day": {
+        "name": "Durchschnitt pro Tag dieser Monat"
+      },
+      "last_trip_avg_speed": {
+        "name": "Durchschnittstempo letzte Fahrt"
+      },
+      "last_trip_distance": {
+        "name": "Strecke letzte Fahrt"
+      },
+      "last_trip_drive_time": {
+        "name": "Fahrzeit letzte Fahrt"
+      },
+      "last_trip_idle_time": {
+        "name": "Leerlauf letzte Fahrt"
+      },
+      "last_trip_max_speed": {
+        "name": "Höchsttempo letzte Fahrt"
+      },
+      "last_trip_start": {
+        "name": "Start letzte Fahrt"
+      },
+      "month_avg_speed": {
+        "name": "Durchschnittstempo dieser Monat"
+      },
+      "month_distance": {
+        "name": "Strecke dieser Monat"
+      },
+      "month_drive_time": {
+        "name": "Fahrzeit dieser Monat"
+      },
+      "month_forecast": {
+        "name": "Hochrechnung dieser Monat"
+      },
+      "month_idle_time": {
+        "name": "Leerlauf dieser Monat"
+      },
+      "month_max_speed": {
+        "name": "Höchsttempo dieser Monat"
+      },
+      "month_trips": {
+        "name": "Fahrten dieser Monat"
+      },
+      "today_avg_speed": {
+        "name": "Durchschnittstempo heute"
+      },
+      "today_distance": {
+        "name": "Strecke heute"
+      },
+      "today_drive_time": {
+        "name": "Fahrzeit heute"
+      },
+      "today_idle_time": {
+        "name": "Leerlauf heute"
+      },
+      "today_max_speed": {
+        "name": "Höchsttempo heute"
+      },
+      "today_trips": {
+        "name": "Fahrten heute"
+      }
+    }
+  }
+}

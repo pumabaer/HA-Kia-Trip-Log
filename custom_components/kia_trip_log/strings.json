@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kia Trip Log",
+        "description": "The trip log is read through the Hyundai / Kia Connect integration that is already set up. No login is needed.\n\nVehicles: {vehicles}"
+      }
+    },
+    "abort": {
+      "kia_not_ready": "Hyundai / Kia Connect (kia_uvo) is not set up or not loaded yet. Set it up first and try again.",
+      "single_instance_allowed": "Already set up."
+    }
+  },
+  "device": {
+    "trip_log": {
+      "name": "{vehicle} Trip Log"
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": {
+        "name": "Read trips now"
+      }
+    },
+    "sensor": {
+      "average_per_day": {
+        "name": "Average per day this month"
+      },
+      "last_trip_avg_speed": {
+        "name": "Average speed last trip"
+      },
+      "last_trip_distance": {
+        "name": "Distance last trip"
+      },
+      "last_trip_drive_time": {
+        "name": "Driving time last trip"
+      },
+      "last_trip_idle_time": {
+        "name": "Idle time last trip"
+      },
+      "last_trip_max_speed": {
+        "name": "Top speed last trip"
+      },
+      "last_trip_start": {
+        "name": "Start last trip"
+      },
+      "month_avg_speed": {
+        "name": "Average speed this month"
+      },
+      "month_distance": {
+        "name": "Distance this month"
+      },
+      "month_drive_time": {
+        "name": "Driving time this month"
+      },
+      "month_forecast": {
+        "name": "Forecast this month"
+      },
+      "month_idle_time": {
+        "name": "Idle time this month"
+      },
+      "month_max_speed": {
+        "name": "Top speed this month"
+      },
+      "month_trips": {
+        "name": "Trips this month"
+      },
+      "today_avg_speed": {
+        "name": "Average speed today"
+      },
+      "today_distance": {
+        "name": "Distance today"
+      },
+      "today_drive_time": {
+        "name": "Driving time today"
+      },
+      "today_idle_time": {
+        "name": "Idle time today"
+      },
+      "today_max_speed": {
+        "name": "Top speed today"
+      },
+      "today_trips": {
+        "name": "Trips today"
+      }
+    }
+  }
+}

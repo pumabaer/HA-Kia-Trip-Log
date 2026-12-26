@@ -1,0 +1,71 @@
+{
+  "entity": {
+    "button": {
+      "refresh": {
+        "default": "mdi:refresh"
+      }
+    },
+    "sensor": {
+      "average_per_day": {
+        "default": "mdi:chart-line"
+      },
+      "last_trip_avg_speed": {
+        "default": "mdi:speedometer-medium"
+      },
+      "last_trip_distance": {
+        "default": "mdi:map-marker-distance"
+      },
+      "last_trip_drive_time": {
+        "default": "mdi:timer-outline"
+      },
+      "last_trip_idle_time": {
+        "default": "mdi:engine-outline"
+      },
+      "last_trip_max_speed": {
+        "default": "mdi:speedometer"
+      },
+      "last_trip_start": {
+        "default": "mdi:clock-start"
+      },
+      "month_avg_speed": {
+        "default": "mdi:speedometer-medium"
+      },
+      "month_distance": {
+        "default": "mdi:map-marker-distance"
+      },
+      "month_drive_time": {
+        "default": "mdi:timer-outline"
+      },
+      "month_forecast": {
+        "default": "mdi:calendar-arrow-right"
+      },
+      "month_idle_time": {
+        "default": "mdi:engine-outline"
+      },
+      "month_max_speed": {
+        "default": "mdi:speedometer"
+      },
+      "month_trips": {
+        "default": "mdi:counter"
+      },
+      "today_avg_speed": {
+        "default": "mdi:speedometer-medium"
+      },
+      "today_distance": {
+        "default": "mdi:map-marker-distance"
+      },
+      "today_drive_time": {
+        "default": "mdi:timer-outline"
+      },
+      "today_idle_time": {
+        "default": "mdi:engine-outline"
+      },
+      "today_max_speed": {
+        "default": "mdi:speedometer"
+      },
+      "today_trips": {
+        "default": "mdi:counter"
+      }
+    }
+  }
+}

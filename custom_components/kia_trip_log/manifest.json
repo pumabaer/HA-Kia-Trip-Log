@@ -1,0 +1,14 @@
+{
+  "domain": "kia_trip_log",
+  "name": "Kia Trip Log",
+  "after_dependencies": ["kia_uvo"],
+  "codeowners": ["@pumabaer"],
+  "config_flow": true,
+  "documentation": "https://github.com/pumabaer/HA-Kia-Trip-Log",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/pumabaer/HA-Kia-Trip-Log/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "2026.12.0"
+}
