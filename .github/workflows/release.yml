@@ -1,0 +1,39 @@
+name: Release
+
+# Erstellt ein GitHub-Release, sobald sich die Version in manifest.json ändert.
+# Die Notizen kommen aus der Nachricht des letzten Commits, der manifest.json
+# geändert hat.
+on:
+  push:
+    branches: [main]
+    paths:
+      - custom_components/kia_trip_log/manifest.json
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Release anlegen, falls neu
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          manifest=custom_components/kia_trip_log/manifest.json
+          version=$(jq -er .version "$manifest")
+          if gh release view "$version" >/dev/null 2>&1; then
+            echo "Release $version gibt es schon – nichts zu tun."
+            exit 0
+          fi
+          git log -1 --format=%b -- "$manifest" \
+            | sed -E '/^(Claude-Session|Co-Authored-By):/Id' > "$RUNNER_TEMP/notes.md"
+          gh release create "$version" --target "$GITHUB_SHA" --title "$version" \
+            --notes-file "$RUNNER_TEMP/notes.md"

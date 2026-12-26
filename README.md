@@ -105,7 +105,8 @@ python -m pytest
 
 Version numbers follow the Home Assistant scheme **year.month.patch**, e.g. `2026.12.0`
 for the first version in December 2026 and `2026.12.1` for a fix in the same month.
-Every version is a GitHub release; the changes are listed in the release notes.
+Every version is a GitHub release; the changes are listed in the release notes. The release
+is created automatically when the version in `manifest.json` changes on `main`.
 
 ### License
 
@@ -222,7 +223,8 @@ python -m pytest
 Die Versionsnummer folgt dem Schema von Home Assistant: **Jahr.Monat.Patch**,
 z. B. `2026.12.0` für die erste Version im Dezember 2026 und `2026.12.1` für eine
 Korrektur im selben Monat. Jede Version ist ein GitHub-Release; die Änderungen stehen
-in den Release-Notizen.
+in den Release-Notizen. Das Release entsteht automatisch, sobald sich die Version in
+`manifest.json` auf `main` ändert.
 
 ### Lizenz
 
