@@ -56,6 +56,8 @@ class TripLog:
     month: Summary = field(default_factory=Summary)
     trips_per_day: tuple[tuple[date, int], ...] = ()
     last_trip: Trip | None = None
+    # Number of trips on the day of the last trip when that day was read.
+    last_trip_day_count: int = 0
 
     @property
     def month_trip_count(self) -> int:
@@ -117,9 +119,11 @@ def fetch_trip_log(kia: KiaVehicle, today: date, previous: TripLog | None) -> Tr
     trips_today = _trips(day_info, today)
 
     if trips_today:
-        last_trip = trips_today[-1]
+        last_trip, last_trip_day_count = trips_today[-1], len(trips_today)
     else:
-        last_trip = _find_last_trip(kia, today, trips_per_day, previous)
+        last_trip, last_trip_day_count = _find_last_trip(
+            kia, today, trips_per_day, previous
+        )
 
     return TripLog(
         day=today,
@@ -128,6 +132,7 @@ def fetch_trip_log(kia: KiaVehicle, today: date, previous: TripLog | None) -> Tr
         month=Summary.from_api(month_info.summary) if month_info else Summary(),
         trips_per_day=trips_per_day,
         last_trip=last_trip,
+        last_trip_day_count=last_trip_day_count,
     )
 
 
@@ -136,32 +141,40 @@ def _find_last_trip(
     today: date,
     trips_per_day: tuple[tuple[date, int], ...],
     previous: TripLog | None,
-) -> Trip | None:
-    """Last trip before today; only asks the server if it isn't known yet."""
+) -> tuple[Trip | None, int]:
+    """Last trip before today and the number of trips on its day.
+
+    Only asks the server if it isn't known yet.
+    """
     known = previous.last_trip if previous else None
+    known_count = previous.last_trip_day_count if previous else 0
     if not trips_per_day:
-        if known:
-            return known
-        # Last month was already searched without a result. Not relied on for a
-        # read on the 1st: a trip from the evening before may arrive late.
+        # Last month was already checked. Not relied on for a read on the 1st: a
+        # trip from the evening before may arrive late.
         if (
             previous
             and previous.day.day > 1
             and previous.day.replace(day=1) == today.replace(day=1)
         ):
-            return None
+            return known, known_count
         last_month = today.replace(day=1) - timedelta(days=1)
         trips_per_day = _trips_per_day(_fetch_month(kia, last_month))
-    days = [day for day, count in trips_per_day if count and day < today]
+    days = {day: count for day, count in trips_per_day if count and day < today}
     if not days:
-        return known
+        return known, known_count
     newest = max(days)
     # A day read while it was still "today" may have missed its last trip, so
-    # its result is only reused if it was read on a later day.
-    if known and previous.day > newest and known.start.date() == newest:
-        return known
+    # its result is only reused if it was read on a later day. Even then a late
+    # trip may have been added, which shows in the number of trips.
+    if (
+        known
+        and previous.day > newest
+        and known.start.date() == newest
+        and known_count == days[newest]
+    ):
+        return known, known_count
     trips = _trips(_fetch_day(kia, newest), newest)
-    return trips[-1] if trips else known
+    return (trips[-1], days[newest]) if trips else (known, known_count)
 
 
 def _fetch_month(kia: KiaVehicle, day: date) -> Any | None:

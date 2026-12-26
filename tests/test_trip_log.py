@@ -70,10 +70,16 @@ async def test_no_trips_this_month(hass, kia, freezer):
     await setup(hass)
     assert state(hass, "month_distance").state == "0"
     assert state(hass, "last_trip_distance").state == "7"
-    # The last trip is known now: only month and today are asked for.
+    # On the 1st last month is looked at again, but its day isn't read again.
     kia.calls.clear()
     await tick(hass, freezer, 3700)
-    assert kia.calls == ["202607", "20260701"]
+    assert kia.calls == ["202607", "20260701", "202606"]
+    # Once checked on a later day, only month and today are asked for.
+    freezer.move_to("2026-07-02 12:00:00+02:00")
+    await tick(hass, freezer, 1)
+    kia.calls.clear()
+    await tick(hass, freezer, 3700)
+    assert kia.calls == ["202607", "20260702"]
 
 
 async def test_no_trips_at_all(hass, kia, freezer):
@@ -135,6 +141,23 @@ async def test_midnight(hass, kia, freezer):
     assert state(hass, "today_distance").state == "0"
     assert state(hass, "month_distance").state == "9"
     assert state(hass, "last_trip_distance").state == "5"
+
+
+@pytest.mark.parametrize("day", ["10", "30"])  # middle and end of the month
+async def test_late_trip_after_midnight(hass, kia, freezer, day):
+    freezer.move_to(f"2026-06-{day} 23:58:00+02:00")
+    kia.days = {f"202606{day}": [("070000", 4)]}
+    await setup(hass)
+    await tick(hass, freezer, 131)
+    assert state(hass, "last_trip_distance").state == "4"
+    # The server lists the trip only after the read at midnight.
+    kia.days[f"202606{day}"].append(("235000", 5))
+    await tick(hass, freezer, 3700)
+    assert state(hass, "last_trip_distance").state == "5"
+    # Found: its day isn't read again.
+    kia.calls.clear()
+    await tick(hass, freezer, 3700)
+    assert f"202606{day}" not in kia.calls
 
 
 async def test_error_and_recovery(hass, kia, freezer):
