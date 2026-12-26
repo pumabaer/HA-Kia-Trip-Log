@@ -142,6 +142,14 @@ def _find_last_trip(
     if not trips_per_day:
         if known:
             return known
+        # Last month was already searched without a result. Not relied on for a
+        # read on the 1st: a trip from the evening before may arrive late.
+        if (
+            previous
+            and previous.day.day > 1
+            and previous.day.replace(day=1) == today.replace(day=1)
+        ):
+            return None
         last_month = today.replace(day=1) - timedelta(days=1)
         trips_per_day = _trips_per_day(_fetch_month(kia, last_month))
     days = [day for day, count in trips_per_day if count and day < today]

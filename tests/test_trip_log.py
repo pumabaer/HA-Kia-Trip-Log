@@ -83,6 +83,29 @@ async def test_no_trips_at_all(hass, kia, freezer):
     assert state(hass, "last_trip_start").state == "unknown"
 
 
+async def test_last_month_is_not_searched_again(hass, kia, freezer):
+    freezer.move_to("2026-07-02 12:00:00+02:00")
+    await setup(hass)
+    assert "202606" in kia.calls
+    kia.calls.clear()
+    await tick(hass, freezer, 3700)
+    assert kia.calls == ["202607", "20260702"]
+    # A new month: the month before has to be searched once.
+    freezer.move_to("2026-08-02 12:00:00+02:00")
+    kia.calls.clear()
+    await tick(hass, freezer, 1)
+    assert "202607" in kia.calls
+
+
+async def test_late_trip_of_last_month(hass, kia, freezer):
+    freezer.move_to("2026-07-01 00:01:00+02:00")
+    await setup(hass)
+    assert state(hass, "last_trip_start").state == "unknown"
+    kia.days = {"20260630": [("235000", 5)]}
+    await tick(hass, freezer, 3700)
+    assert state(hass, "last_trip_distance").state == "5"
+
+
 async def test_read_after_trip(hass, kia, freezer):
     freezer.move_to("2026-06-10 12:00:00+02:00")
     kia.days = {"20260610": [("070000", 4)]}
@@ -117,10 +140,15 @@ async def test_midnight(hass, kia, freezer):
 async def test_error_and_recovery(hass, kia, freezer):
     freezer.move_to("2026-06-10 12:00:00+02:00")
     kia.days = {"20260610": [("070000", 4)]}
-    await setup(hass)
+    entry = await setup(hass)
+    diagnostics = await async_get_config_entry_diagnostics(hass, entry)
+    assert diagnostics["last_error"] is None
     kia.error = RuntimeError("secret")
     await tick(hass, freezer, 3700)
     assert state(hass, "today_distance").state == "unavailable"
+    diagnostics = await async_get_config_entry_diagnostics(hass, entry)
+    assert diagnostics["last_error"] == "RuntimeError"
+    assert "secret" not in str(diagnostics)
     kia.error = None
     await tick(hass, freezer, 310)
     assert state(hass, "today_distance").state == "4"

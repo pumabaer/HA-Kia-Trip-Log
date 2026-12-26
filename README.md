@@ -78,7 +78,8 @@ enter, just confirm.
 - Start and destination of a trip and the fuel consumption are not part of the trip log.
 - The integration uses the inner structure of `kia_uvo`. If an update changes it, the trip
   log can fail until it is adapted; `kia_uvo` itself is not affected.
-- The diagnostics download contains no vehicle identity and no driving data.
+- The diagnostics download contains no vehicle identity and no driving data. Of the last
+  error it only shows the type.
 - This is a private project with no connection to Kia or Hyundai.
 
 ### Technical details
@@ -193,7 +194,8 @@ nichts einzugeben, nur zu bestätigen.
 - Die Integration nutzt den inneren Aufbau von `kia_uvo`. Ändert ein Update diesen Aufbau,
   kann das Fahrtenbuch ausfallen, bis es angepasst ist. `kia_uvo` selbst ist davon nicht
   betroffen.
-- Der Diagnose-Download enthält weder die Identität des Fahrzeugs noch Fahrdaten.
+- Der Diagnose-Download enthält weder die Identität des Fahrzeugs noch Fahrdaten. Vom
+  letzten Fehler zeigt er nur den Typ.
 - Dies ist ein privates Projekt ohne Verbindung zu Kia oder Hyundai.
 
 ### Technik
