@@ -2,6 +2,7 @@
   "domain": "kia_trip_log",
   "name": "Kia Trip Log",
   "after_dependencies": ["kia_uvo"],
+  "categories": ["vehicles_transport.cars_evs"],
   "codeowners": ["@pumabaer"],
   "config_flow": true,
   "documentation": "https://github.com/pumabaer/HA-Kia-Trip-Log",
