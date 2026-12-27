@@ -31,7 +31,7 @@ Only Kia's server is asked. **The car is not woken** and its 12 V battery is not
 - Home Assistant 2025.6 or newer
 - [Hyundai / Kia Connect](https://github.com/Hyundai-Kia-Connect/kia_uvo), set up and working
 
-Tested with a Kia Ceed (combustion engine) in Europe with `kia_uvo` 4.3.1. Other Kia models
+Tested with a Kia Ceed (combustion engine) in Europe with `kia_uvo` 4.4.0. Other Kia models
 and Hyundai may work as well but are untested. Not every region and model offers a trip log.
 
 ### Entities
@@ -143,7 +143,7 @@ nicht belastet.
 - [Hyundai / Kia Connect](https://github.com/Hyundai-Kia-Connect/kia_uvo), eingerichtet und
   funktionierend
 
-Getestet mit einem Kia Ceed (Verbrenner) in Europa und `kia_uvo` 4.3.1. Andere Kia-Modelle
+Getestet mit einem Kia Ceed (Verbrenner) in Europa und `kia_uvo` 4.4.0. Andere Kia-Modelle
 und Hyundai können funktionieren, sind aber ungetestet. Nicht jede Region und jedes Modell
 bietet ein Fahrtenbuch.
 
