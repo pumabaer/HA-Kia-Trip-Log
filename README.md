@@ -62,14 +62,25 @@ If the trip log can't be read, the sensors become **unavailable** and it is trie
 
 ### Installation
 
-**Marketplace / HACS:** add this repository as a custom repository (type *Integration*),
-install it, restart Home Assistant. This only works while the repository is public.
+<!-- ha-marketplace:exclude-start -->
+**1. Install** (Marketplace, or HACS before Home Assistant 2026.11):
 
-**Manual:** copy the folder `custom_components/kia_trip_log` to
-`/config/custom_components/` and restart Home Assistant.
+[![Open Kia Trip Log in the Marketplace of your Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pumabaer&repository=HA-Kia-Trip-Log&category=integration)
 
-Then: *Settings → Devices & services → Add integration → Kia Trip Log*. There is nothing to
-enter, just confirm.
+Confirm adding the repository and install it. Restart Home Assistant if it asks you to; with
+HACS a restart is always needed. The Marketplace needs a GitHub connection for this.
+
+Without the button: add this repository as a custom repository (type *Integration*), or copy
+the folder `custom_components/kia_trip_log` to `/config/custom_components/` and restart
+Home Assistant.
+
+**2. Set up:**
+<!-- ha-marketplace:exclude-end -->
+
+[![Add Kia Trip Log to your Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=kia_trip_log)
+
+Or: *Settings → Devices & services → Add integration → Kia Trip Log*. There is nothing to
+enter, just confirm. Hyundai / Kia Connect has to be set up before.
 
 ### Notes
 
@@ -177,15 +188,26 @@ Assistant.
 
 ### Installation
 
-**Über den Marketplace / HACS:** dieses Repository als benutzerdefiniertes Repository
-(Typ *Integration*) hinzufügen, installieren, Home Assistant neu starten. Das geht nur,
-solange das Repository öffentlich ist.
+<!-- ha-marketplace:exclude-start -->
+**1. Installieren** (Marketplace, vor Home Assistant 2026.11 HACS):
 
-**Manuell:** den Ordner `custom_components/kia_trip_log` nach
+[![Kia Trip Log im Marketplace deines Home Assistant öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pumabaer&repository=HA-Kia-Trip-Log&category=integration)
+
+Das Hinzufügen des Repositorys bestätigen und installieren. Home Assistant neu starten, wenn
+es dazu auffordert; mit HACS ist der Neustart immer nötig. Der Marketplace braucht dafür
+eine Verbindung zu GitHub.
+
+Ohne den Knopf: dieses Repository als benutzerdefiniertes Repository (Typ *Integration*)
+hinzufügen, oder den Ordner `custom_components/kia_trip_log` nach
 `/config/custom_components/` kopieren und Home Assistant neu starten.
 
-Danach: *Einstellungen → Geräte & Dienste → Integration hinzufügen → Kia Trip Log*. Es ist
-nichts einzugeben, nur zu bestätigen.
+**2. Einrichten:**
+<!-- ha-marketplace:exclude-end -->
+
+[![Kia Trip Log zu deinem Home Assistant hinzufügen](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=kia_trip_log)
+
+Oder: *Einstellungen → Geräte & Dienste → Integration hinzufügen → Kia Trip Log*. Es ist
+nichts einzugeben, nur zu bestätigen. Hyundai / Kia Connect muss vorher eingerichtet sein.
 
 ### Hinweise
 
